@@ -20,6 +20,34 @@ header {
   font-size: 1.3rem;
   font-weight: 700;
 }
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1 1 12rem;
+  max-width: 20rem;
+  margin-inline: 1rem 0.5rem;
+}
+.header-search .field {
+  flex: 1;
+  min-width: 0;
+  border-color: var(--ink-soft);
+  background: var(--foam);
+  color: var(--ink);
+}
+.header-search button {
+  min-height: 2.9rem;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--lantern);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.header-search button:hover {
+  background: #ffc94f;
+}
 a {
   color: inherit;
   text-decoration: none;
