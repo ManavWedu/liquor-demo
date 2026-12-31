@@ -34,7 +34,7 @@ const SHAPES: Record<
 @Component({
   selector: 'app-bottle',
   template: `
-    <svg viewBox="0 0 120 236" aria-hidden="true">
+    <svg viewBox="0 0 120 236" preserveAspectRatio="xMidYMax" aria-hidden="true">
       <path [attr.d]="parts().body" [attr.fill]="colour()" />
       @if (parts().cap; as cap) {
         <rect
