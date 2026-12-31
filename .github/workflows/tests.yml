@@ -17,3 +17,4 @@ jobs:
       - run: npm ci
       - run: npm test -- --watch=false
       - run: npm run build
+
