@@ -34,6 +34,24 @@ h1 {
   height: 19rem;
   margin-inline: -0.75rem;
 }
+.name-search {
+  margin: 2.5rem 0 2rem;
+}
+.name-search h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.35rem;
+}
+.name-search form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.65rem;
+  max-width: 32rem;
+}
+.name-search .field {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
 .categories {
   display: grid;
   grid-template-columns: repeat(6, 1fr);

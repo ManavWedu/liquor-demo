@@ -13,6 +13,22 @@
       Lanternfish
     </a>
     @if (age.verified()) {
+      <form
+        class="header-search"
+        role="search"
+        (submit)="submitSearch($event, headerSearch)"
+      >
+        <label class="visually-hidden" for="header-search">Search by bottle name</label>
+        <input
+          #headerSearch
+          id="header-search"
+          class="field"
+          type="search"
+          name="q"
+          placeholder="Search by bottle name"
+        />
+        <button type="submit">Search</button>
+      </form>
       <nav aria-label="Main">
         <a routerLink="/products" routerLinkActive="active" ariaCurrentWhenActive="page">Shop</a>
         <a routerLink="/cart" routerLinkActive="active" ariaCurrentWhenActive="page">

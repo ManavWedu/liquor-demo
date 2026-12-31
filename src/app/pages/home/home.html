@@ -14,6 +14,22 @@
 </section>
 
 <div class="container">
+  <section class="name-search" aria-labelledby="name-search-heading">
+    <h2 id="name-search-heading">Find by name</h2>
+    <form role="search" (submit)="submitSearch($event, nameSearch)">
+      <label class="visually-hidden" for="home-name-search">Search by bottle name</label>
+      <input
+        #nameSearch
+        id="home-name-search"
+        class="field"
+        type="search"
+        name="q"
+        placeholder="Search by bottle name"
+      />
+      <button type="submit" class="button">Search</button>
+    </form>
+  </section>
+
   <nav class="categories" aria-label="Categories">
     @for (category of categories; track category.id) {
       <a routerLink="/products" [queryParams]="{ category: category.id }">{{ category.label }}</a>
