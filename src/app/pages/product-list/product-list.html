@@ -1,0 +1,65 @@
+<div class="container page">
+  <h1>All bottles</h1>
+
+  <nav class="categories" aria-label="Filter by category">
+    <a
+      routerLink="/products"
+      [queryParams]="{ category: null }"
+      queryParamsHandling="merge"
+      [class.active]="!category()"
+      [attr.aria-current]="category() ? null : 'true'"
+      >All</a
+    >
+    @for (item of categories; track item.id) {
+      <a
+        routerLink="/products"
+        [queryParams]="{ category: item.id }"
+        queryParamsHandling="merge"
+        [class.active]="category() === item.id"
+        [attr.aria-current]="category() === item.id ? 'true' : null"
+        >{{ item.label }}</a
+      >
+    }
+  </nav>
+
+  <div class="tools">
+    <label>
+      Search
+      <input
+        #search
+        class="field"
+        type="search"
+        [value]="q() ?? ''"
+        (input)="update({ q: search.value || null })"
+      />
+    </label>
+    <label>
+      Sort by
+      <select #order class="field" (change)="update({ sort: order.value })">
+        <option value="name" [selected]="sortKey() === 'name'">Name</option>
+        <option value="price-asc" [selected]="sortKey() === 'price-asc'">Price, low to high</option>
+        <option value="price-desc" [selected]="sortKey() === 'price-desc'">
+          Price, high to low
+        </option>
+      </select>
+    </label>
+  </div>
+
+  <app-load-status />
+  @if (productService.products().length) {
+    <p class="result-count" role="status">
+      {{ visible().length }} {{ visible().length === 1 ? 'bottle' : 'bottles' }}
+    </p>
+    <h2 class="visually-hidden">Results</h2>
+    <ul class="product-grid">
+      @for (product of visible(); track product.id) {
+        <li><app-product-card [product]="product" /></li>
+      } @empty {
+        <li class="empty">
+          <p>Nothing matches those filters.</p>
+          <a routerLink="/products">Clear filters</a>
+        </li>
+      }
+    </ul>
+  }
+</div>

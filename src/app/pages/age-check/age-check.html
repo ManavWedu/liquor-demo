@@ -1,0 +1,29 @@
+<div class="container page">
+  @if (result() === 'underage') {
+    <div role="alert">
+      <h1>Sorry, you can't come in yet</h1>
+      <p>You need to be {{ legalAge }} or over to visit this shop.</p>
+    </div>
+    <button class="link" type="button" (click)="result.set(null)">I entered the wrong date</button>
+  } @else {
+    <h1>Are you {{ legalAge }} or over?</h1>
+    <p>We sell alcohol, so we need your date of birth before you come in. We don't save it.</p>
+    <form novalidate (submit)="submit($event, birthDate.value)">
+      <label for="birth-date">Date of birth</label>
+      <input
+        #birthDate
+        class="field"
+        id="birth-date"
+        type="date"
+        autocomplete="bday"
+        required
+        [attr.aria-invalid]="result() === 'invalid'"
+        [attr.aria-describedby]="result() === 'invalid' ? 'birth-date-error' : null"
+      />
+      @if (result() === 'invalid') {
+        <p class="error" id="birth-date-error" role="alert">Enter a full, valid date of birth.</p>
+      }
+      <button class="button" type="submit">Enter the shop</button>
+    </form>
+  }
+</div>

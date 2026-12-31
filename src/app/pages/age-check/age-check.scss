@@ -1,0 +1,29 @@
+.page {
+  max-width: 30rem;
+  padding-top: clamp(2.5rem, 12vh, 7rem);
+}
+form {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+label {
+  font-weight: 600;
+}
+.button {
+  margin-top: 0.75rem;
+}
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 550;
+}
+.link {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

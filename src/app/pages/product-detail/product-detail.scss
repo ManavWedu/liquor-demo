@@ -1,0 +1,74 @@
+.back {
+  display: inline-block;
+  padding: 0.4rem 0;
+  text-underline-offset: 3px;
+}
+article {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: start;
+  gap: 3.5rem;
+  margin-top: 1rem;
+}
+.stage {
+  display: grid;
+  place-items: end center;
+  height: 34rem;
+  border-bottom: 10px solid var(--ink);
+  border-radius: 6px 6px 0 0;
+  background: var(--glass);
+}
+.stage app-bottle {
+  height: 30rem;
+}
+.price {
+  margin: 0.75rem 0 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+.description {
+  max-width: 38rem;
+  font-size: 1.125rem;
+}
+dl {
+  margin: 1.75rem 0;
+  border-top: 1px solid var(--line);
+}
+dl div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+  font-weight: 550;
+}
+.stock {
+  color: var(--danger);
+  font-weight: 650;
+}
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.added {
+  min-height: 1.6em;
+}
+
+@media (max-width: 720px) {
+  article {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .stage {
+    height: 20rem;
+  }
+  .stage app-bottle {
+    height: 18rem;
+  }
+}

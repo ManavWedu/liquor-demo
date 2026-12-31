@@ -1,0 +1,32 @@
+<section class="hero">
+  <div class="container hero-layout">
+    <div class="copy">
+      <h1>Good bottles from the deep end</h1>
+      <p>Spirits, wine and beer from small makers, picked by people who taste everything first.</p>
+      <a class="button" routerLink="/products">Shop all bottles</a>
+    </div>
+    <div class="shelf">
+      @for (product of featured(); track product.id) {
+        <app-bottle [shape]="product.shape" [colour]="product.colour" />
+      }
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <nav class="categories" aria-label="Categories">
+    @for (category of categories; track category.id) {
+      <a routerLink="/products" [queryParams]="{ category: category.id }">{{ category.label }}</a>
+    }
+  </nav>
+
+  <section aria-labelledby="featured-heading">
+    <h2 id="featured-heading">On the front shelf</h2>
+    <app-load-status />
+    <ul class="product-grid">
+      @for (product of featured(); track product.id) {
+        <li><app-product-card [product]="product" /></li>
+      }
+    </ul>
+  </section>
+</div>
