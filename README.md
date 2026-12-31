@@ -16,7 +16,7 @@ npm run build    # output in dist/
 ## How it works
 
 - `public/data/products.json` holds the catalogue. Prices are in cents.
-- Every page except `/age-check` is behind `ageGuard`. The minimum age is `LEGAL_AGE` in `src/app/core/age.ts`. A pass lasts for the browser tab's session, and the birth date is not saved.
+- Every page except `/age-check` is behind `ageGuard`. The minimum age is `LEGAL_AGE` in `src/app/core/age.ts`. A pass is remembered in this browser until storage is cleared, and the birth date is not saved.
 - The cart is saved in `localStorage` and never holds more than the stock of a product.
 
 The age check runs only in the browser. It is a demo, not a compliant age verification system.

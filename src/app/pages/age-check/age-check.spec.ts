@@ -40,7 +40,7 @@ describe('Age check', () => {
     const page = await open('/products?category=gin');
     await submit(page, birthDateForAge(30));
     await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe('/products?category=gin'));
-    expect(sessionStorage.getItem(AGE_KEY)).toBe('true');
+    expect(localStorage.getItem(AGE_KEY)).toBe('true');
   });
 
   it('ignores a return URL that points outside the shop', async () => {
@@ -53,7 +53,7 @@ describe('Age check', () => {
     const page = await open('/cart');
     await submit(page, birthDateForAge(10));
     expect(page.querySelector('[role=alert]')?.textContent).toContain("can't come in yet");
-    expect(sessionStorage.getItem(AGE_KEY)).toBeNull();
+    expect(localStorage.getItem(AGE_KEY)).toBeNull();
 
     clickButton(page, 'I entered the wrong date');
     await settle();
