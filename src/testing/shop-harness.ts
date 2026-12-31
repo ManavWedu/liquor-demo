@@ -35,7 +35,7 @@ export const TEST_PRODUCTS = [
 export function setUpShop({ verified = true } = {}): void {
   localStorage.clear();
   sessionStorage.clear();
-  if (verified) sessionStorage.setItem(AGE_KEY, 'true');
+  if (verified) localStorage.setItem(AGE_KEY, 'true');
   TestBed.configureTestingModule({
     providers: [
       provideHttpClient(),

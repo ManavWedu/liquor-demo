@@ -8,7 +8,7 @@ export type AgeResult = 'verified' | 'underage' | 'invalid';
 
 @Injectable({ providedIn: 'root' })
 export class AgeService {
-  private readonly verifiedState = signal(readStorage(() => sessionStorage, AGE_KEY) === 'true');
+  private readonly verifiedState = signal(readStorage(() => localStorage, AGE_KEY) === 'true');
   readonly verified = this.verifiedState.asReadonly();
 
   /** Only the pass result is saved. The birth date is never stored. */
@@ -17,7 +17,7 @@ export class AgeService {
     if (age === null) return 'invalid';
     if (age < LEGAL_AGE) return 'underage';
     this.verifiedState.set(true);
-    writeStorage(() => sessionStorage, AGE_KEY, 'true');
+    writeStorage(() => localStorage, AGE_KEY, 'true');
     return 'verified';
   }
 }
