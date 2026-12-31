@@ -1,0 +1,60 @@
+<div class="container page">
+  <app-load-status />
+  @if (product(); as item) {
+    <a class="back" routerLink="/products" [queryParams]="{ category: item.category }">
+      &larr; {{ categoryLabel() }}
+    </a>
+    <article>
+      <div class="stage"><app-bottle [shape]="item.shape" [colour]="item.colour" /></div>
+      <div>
+        <h1>{{ item.name }}</h1>
+        <p class="price">{{ item.priceCents / 100 | currency: 'USD' }}</p>
+        <p class="description">{{ item.description }}</p>
+        <dl>
+          <div>
+            <dt>Size</dt>
+            <dd>{{ item.volumeMl }} ml</dd>
+          </div>
+          <div>
+            <dt>Strength</dt>
+            <dd>{{ item.abv }}% ABV</dd>
+          </div>
+          <div>
+            <dt>How to serve</dt>
+            <dd>{{ item.serve }}</dd>
+          </div>
+        </dl>
+
+        @if (item.stock === 0) {
+          <p class="stock">Sold out</p>
+        } @else if (available() === 0) {
+          <p class="stock">All {{ item.stock }} in stock are in your cart.</p>
+        } @else {
+          @if (item.stock <= 5) {
+            <p class="stock">Only {{ item.stock }} in stock</p>
+          }
+          <div class="buy">
+            <app-quantity-stepper
+              [value]="quantity()"
+              [max]="available()"
+              [label]="item.name"
+              (changed)="quantity.set($event)"
+            />
+            <button class="button" type="button" (click)="addToCart()">Add to cart</button>
+          </div>
+        }
+        <p class="added" role="status">
+          @if (added()) {
+            Added {{ added() }} to your cart. <a routerLink="/cart">View cart</a>
+          }
+        </p>
+      </div>
+    </article>
+  } @else if (!productService.loading() && !productService.failed()) {
+    <div class="notice">
+      <h1>We don't stock that bottle</h1>
+      <p>It may have been removed, or the link may be wrong.</p>
+      <a class="button" routerLink="/products">Shop all bottles</a>
+    </div>
+  }
+</div>

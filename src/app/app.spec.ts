@@ -1,24 +1,23 @@
 import { TestBed } from '@angular/core/testing';
+import { flushProducts, setUpShop } from '../testing/shop-harness';
 import { App } from './app';
+import { CART_KEY } from './core/cart.service';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    })
-      .compileComponents();
+  it('hides the shop navigation until the age check passes', async () => {
+    setUpShop({ verified: false });
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('nav')).toBeNull();
   });
 
-  it('should create the app', () => {
+  it('shows the number of items in the cart', async () => {
+    setUpShop();
+    localStorage.setItem(CART_KEY, '{"test-gin":3}');
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, liquor-demo');
+    fixture.detectChanges();
+    await flushProducts();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.count').textContent).toBe('3');
   });
 });

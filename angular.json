@@ -30,6 +30,7 @@
               }
             ],
             "styles": [
+              "@fontsource-variable/bricolage-grotesque/wght.css",
               "src/styles.scss"
             ]
           },

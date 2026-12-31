@@ -1,0 +1,49 @@
+<div class="container page">
+  <h1 #heading tabindex="-1">Your cart</h1>
+  <app-load-status />
+  @if (cart.lines().length) {
+    <ul>
+      @for (line of cart.lines(); track line.product.id) {
+        <li>
+          <div class="thumb">
+            <app-bottle [shape]="line.product.shape" [colour]="line.product.colour" />
+          </div>
+          <div class="info">
+            <h2>
+              <a [routerLink]="['/products', line.product.id]">{{ line.product.name }}</a>
+            </h2>
+            <p>{{ line.product.priceCents / 100 | currency: 'USD' }} each</p>
+          </div>
+          <app-quantity-stepper
+            [value]="line.quantity"
+            [max]="line.product.stock"
+            [label]="line.product.name"
+            (changed)="cart.setQuantity(line.product, $event)"
+          />
+          <strong class="total">{{ line.totalCents / 100 | currency: 'USD' }}</strong>
+          <button
+            class="remove"
+            type="button"
+            [attr.aria-label]="'Remove ' + line.product.name"
+            (click)="remove(line.product)"
+          >
+            Remove
+          </button>
+        </li>
+      }
+    </ul>
+    <div class="summary">
+      <p class="subtotal">
+        <span>Subtotal</span>
+        <strong>{{ cart.subtotalCents() / 100 | currency: 'USD' }}</strong>
+      </p>
+      <p>This is a demo shop, so there is no checkout.</p>
+      <a routerLink="/products">Keep shopping</a>
+    </div>
+  } @else if (!productService.loading() && !productService.failed()) {
+    <div class="notice">
+      <p>Your cart is empty.</p>
+      <a class="button" routerLink="/products">Shop all bottles</a>
+    </div>
+  }
+</div>
